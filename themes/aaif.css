@@ -1,0 +1,180 @@
+/* @theme aaif */
+
+@import "default";
+
+/*
+ * Light, editorial theme modelled on the AAIF community-series event card:
+ * white canvas, heavy grotesk headlines, grey monospace labels, hairline rules.
+ * No AAIF logo artwork is bundled; the only chrome is the event name footer.
+ */
+
+section {
+  --ink: #0a0a0a;
+  --muted: #6b6b6b;
+  --rule: #d9d9d9;
+  --panel: #f4f4f4;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  background: #fff;
+  color: var(--ink);
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 32px;
+  line-height: 1.3;
+  justify-content: flex-start;
+  place-content: start;
+  padding: 64px 64px 96px;
+  position: relative;
+  text-align: left;
+}
+
+section footer {
+  background: transparent;
+  border-top: 2px solid var(--rule);
+  bottom: 28px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 16px;
+  left: 64px;
+  letter-spacing: 0.08em;
+  margin: 0;
+  opacity: 1;
+  padding: 14px 0 0;
+  position: absolute;
+  right: 64px;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+section h1, section h2, section h3 {
+  border: 0;
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  margin: 0 0 24px;
+  padding: 0;
+}
+
+section > h1 {
+  font-size: 44px;
+  margin: 0 0 28px;
+}
+
+section h2 { font-size: 34px; }
+section p, section li { margin: 0.35em 0; }
+section p.spaced { margin-top: 1.1em; }
+section ul, section ol { margin: 0; padding-left: 1.2em; }
+section a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+section strong { font-weight: 700; }
+
+section p.cite {
+  bottom: 84px;
+  color: var(--muted);
+  font-size: 22px;
+  line-height: 1.3;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  right: 64px;
+  text-align: right;
+  width: 800px;
+}
+
+section pre {
+  background: var(--panel);
+  border-left: 6px solid var(--ink);
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1.3;
+  margin: 0;
+  overflow: hidden;
+  padding: 18px 22px;
+}
+
+section pre code, section code {
+  background: transparent;
+  color: inherit;
+  font-family: var(--mono);
+}
+
+section .hljs { background: transparent; color: inherit; }
+section .hljs-attr, section .hljs-string { color: #1f6f4a; }
+section .hljs-literal, section .hljs-number { color: #b3261e; }
+
+/* Title slide, after the event card */
+section.lead {
+  padding: 0 64px;
+}
+
+section.lead > h1 {
+  position: absolute;
+  font-size: 60px;
+  left: 64px;
+  margin: 0;
+  top: 200px;
+  width: 1100px;
+}
+
+section.lead > p {
+  color: var(--muted);
+  font-size: 30px;
+  font-weight: 600;
+  left: 64px;
+  margin: 0;
+  position: absolute;
+  top: 470px;
+}
+
+section.lead > p strong { color: var(--ink); }
+
+/* Section dividers */
+section.section {
+  padding: 0 64px;
+}
+
+section.section > h1,
+section:not(.lead):has(> h1:first-of-type):not(:has(> :is(p, ul, ol, pre, div, img, table, blockquote, h2, h3))) > h1 {
+  position: absolute;
+  font-size: 84px;
+  left: 64px;
+  margin: 0;
+  text-align: center;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1152px;
+}
+
+section .split { align-items: start; display: grid; gap: 40px; grid-template-columns: 1fr 1fr; }
+section.photos { padding: 64px 48px 96px; }
+section.photos .split { gap: 32px; grid-template-columns: 420px 420px; justify-content: center; }
+section.photos .split.three { grid-template-columns: repeat(3, 360px); }
+section.photos .split.three img { width: 360px; }
+section.photos img { display: block; height: 500px; object-fit: contain; width: 420px; }
+section.photos p { margin: 0; }
+section .cards { display: grid; gap: 22px; grid-template-columns: repeat(3, 1fr); }
+section .cards.two { grid-template-columns: 1fr 1fr; }
+section .cards article { background: var(--panel); border-top: 6px solid var(--ink); padding: 22px 24px 28px; }
+section .cards h2 { font-size: 32px; margin: 0 0 16px; }
+section .cards p { font-size: 30px; line-height: 1.3; margin: 0; }
+section.diagram { padding: 64px 64px 96px; }
+section.diagram p { font-size: 30px; line-height: 1.15; margin: 6px 0 0; }
+section.diagram img { background: #101411; display: block; height: 440px; object-fit: contain; width: 100%; }
+section.diagram p:has(img) { margin: 0; }
+section.closing p { font-size: 32px; }
+section.closing a { font-size: 36px; font-weight: 700; }
+section.closing .with-qr { align-items: center; display: grid; gap: 48px; grid-template-columns: 1.35fr 320px; }
+section.closing .with-qr img { background: #fff; border: 2px solid var(--rule); display: block; height: 320px; object-fit: contain; width: 320px; }
+
+/* Birthday slide: everything centred */
+section.birthday { align-items: center; display: flex; flex-direction: column; justify-content: center; padding: 48px 64px 96px; text-align: center; }
+section.birthday > h1 { font-size: 72px; margin: 0 0 40px; }
+section.birthday p { margin: 0; }
+section.birthday img { border-radius: 8px; display: block; height: 380px; object-fit: cover; width: 570px; }
+section.birthday p:has(img) { margin: 0; }
+section.birthday p:last-of-type { color: var(--muted); font-family: var(--mono); font-size: 16px; letter-spacing: 0.08em; margin-top: 12px; }
+
+/* Two QR codes side by side on closing slides */
+section.closing .qr-pair { display: grid; gap: 64px; grid-template-columns: 1fr 1fr; margin-top: 20px; text-align: center; }
+section.closing .qr-pair img { background: #fff; border: 2px solid var(--rule); display: block; height: 280px; margin: 0 auto 16px; object-fit: contain; width: 280px; }
+section.closing .qr-pair p { margin: 0 0 6px; }
+section.closing .qr-pair p.label { color: var(--muted); font-size: 28px; font-weight: 600; }
+section.closing .qr-pair a { font-size: 30px; }

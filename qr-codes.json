@@ -1,0 +1,9 @@
+{
+  "outputDir": "images",
+  "codes": [
+    { "name": "lesson", "url": "https://go.pomerium.com/to26-lesson" },
+    { "name": "course", "url": "https://go.pomerium.com/to26-course" },
+    { "name": "socials", "url": "https://nickyt.co/socials" },
+    { "name": "deck", "url": "https://aaif-to26.netlify.app" }
+  ]
+}
