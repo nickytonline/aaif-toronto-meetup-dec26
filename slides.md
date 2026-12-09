@@ -103,31 +103,10 @@ Dave Lewis, Hackney RFC, to BBC Sport
 <!--
 Governance in general. Who can use which tools, and who decides.
 Login is a separate step at the identity provider. OAuth scopes are the authorization half.
-Next: the scopes slide. That is where it gets specific.
--->
-
-# Governance
-
----
-
-<!--
-Scopes. Coarse, and static. Say both here. Pomerium is not on screen yet.
-OAuth says what the token can do. Not whether this call should happen.
-Say this example out loud. GitHub's repo scope grants full access to public and private repositories, including read and write to code. The github-mcp-server README shows merge_pull_request challenges for repo. The point: merge_pull_request comes with repo, and you can't take it out. Remember this — the demo denies exactly that tool call.
-Narrower classic scopes exist. public_repo, repo:status. They don't subtract merge from a token that already has repo.
-If you own the catalog, you can split it. Linear shipped a read scope. Atlassian split read and write. Publishing that list is when you ship. Callers still choose a fixed set when the client is configured, or at consent.
-Step-up adds scopes. It does not drop merge for one call.
-Fine-grained PATs are a different token. Remote OAuth uses the classic scope challenge.
 Next: how many servers even use OAuth.
 -->
 
 # Governance
-
-OAuth scopes are coarse and static
-
-- A scope grants broad access, not per-tool control
-- You can't remove one action from a scope
-- Still set when the client is configured
 
 ---
 
@@ -135,7 +114,7 @@ OAuth scopes are coarse and static
 Title on screen is Governance. The line under it is: a lot of MCP servers still skip OAuth.
 OAuth is part of the governance story. Say it here. Do not say it isn't. No slide of its own.
 The person logs in at the identity provider. That part is authentication.
-The token's scopes are what the client can do. That part is authorization. OAuth 2 is an authorization framework. Zhou's abstract calls OAuth the dominant authorization mechanism for reaching remote services. The scopes slide is that half.
+The token's scopes are what the client can do. That part is authorization. OAuth 2 is an authorization framework. Zhou's abstract calls OAuth the dominant authorization mechanism for reaching remote services. The next slide, scopes, is that half.
 Don't expand the letters. Don't teach grant types.
 Reference, APA: Zhou, H., Zhang, X., Zhang, H., Zhang, H., Zhang, M., & Yang, M. (2026, May). A first measurement study on authentication security in real-world remote MCP servers. arXiv. https://arxiv.org/abs/2605.22333
 Authors: Huijun Zhou and Xiaohan Zhang, equal contribution. Then Haozhe Zhang, Haoyang Zhang, Mi Zhang, Min Yang. Fudan, except Haoyang Zhang at Central South University.
@@ -146,7 +125,7 @@ Slide rounds 40.55 to 41. 30 and 29 are already the nearest percent.
 About 70% are not OAuth. That is the 41 plus the 29.
 Speak the 41% as no authentication. That is the paper's category: no credential at all. Do not relabel it as no authorization. This is not a count of gateway policy, and it is not enterprise-internal MCP.
 If someone asks about source code instead of live servers: Astrix, 15 Oct 2025, 5,200+ public repos. 8.5% OAuth, 53% static API keys or personal access tokens. Different population. Don't mix the two numbers.
-Next: the servers' own controls are deploy-time and the same for every caller.
+Next: the scopes slide. That is where it gets specific.
 -->
 
 # Governance
@@ -160,6 +139,27 @@ A lot of MCP servers still skip OAuth
 - 41% have no authentication
 
 <p class="cite">Zhou, H., Zhang, X., Zhang, H., Zhang, H.,<br>Zhang, M., &amp; Yang, M. (2026, May).<br>A first measurement study on authentication security<br>in real-world remote MCP servers. arXiv.<br><a href="https://arxiv.org/abs/2605.22333">https://arxiv.org/abs/2605.22333</a></p>
+
+---
+
+<!--
+Scopes. Coarse, and static. Say both here. Pomerium is not on screen yet.
+OAuth says what the token can do. Not whether this call should happen.
+Say this example out loud. GitHub's repo scope grants full access to public and private repositories, including read and write to code. The github-mcp-server README shows merge_pull_request challenges for repo. The point: merge_pull_request comes with repo, and you can't take it out. Remember this — the demo denies exactly that tool call.
+Narrower classic scopes exist. public_repo, repo:status. They don't subtract merge from a token that already has repo.
+If you own the catalog, you can split it. Linear shipped a read scope. Atlassian split read and write. Publishing that list is when you ship. Callers still choose a fixed set when the client is configured, or at consent.
+Step-up adds scopes. It does not drop merge for one call.
+Fine-grained PATs are a different token. Remote OAuth uses the classic scope challenge.
+Next: the servers' own controls are deploy-time and the same for every caller.
+-->
+
+# Governance
+
+OAuth scopes are coarse and static
+
+- A scope grants broad access, not per-tool control
+- You can't remove one action from a scope
+- Still set when the client is configured
 
 ---
 
