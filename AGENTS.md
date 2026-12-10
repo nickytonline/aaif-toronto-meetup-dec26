@@ -5,7 +5,7 @@ Marp deck for the AAIF Toronto meetup, Dec 9, 2026. Copied from `../agntcon-mcpc
 ## Workflow
 
 - `slides.md` is the talk, including speaker notes. Preserve the speaker's voice and slide order unless asked otherwise.
-- `themes/aaif.css` implements the light AAIF event style. No AAIF logo is bundled: the only chrome is the "AAIF Toronto · December 2026" footer. `public/og-title.jpg` is the event card, a static image.
+- `themes/aaif.css` implements the light AAIF event style. No AAIF logo is bundled: the only chrome is the "AAIF Toronto · December 2026" footer. `public/og-title.jpg` (and identical `og.jpg`) is a 1200x630 render of the title slide. Regenerate with `npx marp slides.md --html --allow-local-files --image jpeg --image-scale 2 -o out.jpg`, then crop to 2560x1344+0+48 and resize to 1200x630.
 - Run `npm ci`, then `npm run dev`. If port 8080 is occupied, use `PORT=8081 npm run dev`. Do not add a host flag.
 - Run `npm run build` to verify HTML, PDF, and PPTX exports. PPTX speaker notes are stripped by the existing build script.
 - Do not edit `dist/` or `node_modules/` directly.
